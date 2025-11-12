@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Book: Herramientas de Carpintería</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .book-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding: 60px;
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .cover {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover::before {
+            content: '🔨';
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.1;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cover-content {
+            z-index: 1;
+        }
+
+        .cover h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            font-weight: bold;
+        }
+
+        .cover .subtitle {
+            font-size: 1.5em;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .cover .icon {
+            font-size: 5em;
+            margin-bottom: 30px;
+        }
+
+        .student-info {
+            background: linear-gradient(to bottom, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .info-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-top: 100px;
+            border-left: 5px solid #8B4513;
+        }
+
+        .info-card h2 {
+            color: #8B4513;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-align: center;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #8B4513;
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .info-value {
+            font-size: 1.2em;
+            color: #333;
+        }
+
+        .tools-list {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .tools-list h3 {
+            color: #8B4513;
+            margin-bottom: 15px;
+        }
+
+        .tools-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tools-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .tools-list li:before {
+            content: '🔧';
+            position: absolute;
+            left: 0;
+        }
+
+        .intro h2 {
+            color: #8B4513;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            border-bottom: 3px solid #D2691E;
+            padding-bottom: 15px;
+        }
+
+        .intro p {
+            line-height: 1.8;
+            font-size: 1.1em;
+            text-align: justify;
+            margin-bottom: 20px;
+            color: #444;
+        }
+
+        .video-page h2 {
+            color: #8B4513;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+        }
+
+        .video-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 450px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .video-description {
+            margin-top: 15px;
+            font-size: 1.1em;
+            color: #555;
+            font-weight: bold;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            display: flex;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .nav-btn {
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .nav-btn:hover {
+            background: #D2691E;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .page-number {
+            padding: 12px 20px;
+            color: #8B4513;
+            font-weight: bold;
+            font-size: 1em;
+        }
+
+        .music-control {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+
+        .music-icon {
+            font-size: 1.5em;
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <audio id="backgroundMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-creativeminds.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-control" onclick="toggleMusic()">
+        <span class="music-icon" id="musicIcon">🔊</span>
+    </div>
+
+    <div class="book-container">
+        <!-- Página 1: Portada -->
+        <div class="page active" id="page1">
+            <div class="cover">
+                <div class="cover-content">
+                    <div class="icon">🔨</div>
+                    <h1>HERRAMIENTAS DE CARPINTERÍA</h1>
+                    <p class="subtitle">Proyecto de Elaboración y Construcción</p>
+                    <p style="margin-top: 40px; font-size: 1.2em;">E-Book Interactivo</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 2: Información del Estudiante -->
+        <div class="page" id="page2">
+            <div class="student-info">
+                <div class="info-card">
+                    <h2>📋 Información del Proyecto</h2>
+                    <div class="info-item">
+                        <span class="info-label">👤 Estudiante:</span>
+                        <span class="info-value">Andree Jolon</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🔢 Código:</span>
+                        <span class="info-value">1B-16</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">🎓 Institución:</span>
+                        <span class="info-value">Collage</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">📚 Tema:</span>
+                        <span class="info-value">Herramientas de Carpintería</span>
+                    </div>
+                    
+                    <div class="tools-list">
+                        <h3>🔧 Herramientas Principales:</h3>
+                        <ul>
+                            <li>Martillo y Clavos</li>
+                            <li>Sierra Manual</li>
+                            <li>Cepillo de Carpintero</li>
+                            <li>Formón y Gubias</li>
+                            <li>Escuadra y Nivel</li>
+                            <li>Destornilladores</li>
+                            <li>Lija y Papel de Lija</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 3: Introducción -->
+        <div class="page" id="page3">
+            <div class="intro">
+                <h2>📖 Introducción</h2>
+                <p>
+                    El presente proyecto documenta de manera exhaustiva el proceso de elaboración de un trabajo de carpintería, utilizando diversas herramientas fundamentales del oficio. La carpintería es un arte milenario que combina precisión técnica, creatividad y habilidad manual para transformar la madera en piezas funcionales y estéticas.
+                </p>
+                <p>
+                    A lo largo de este e-book interactivo, se presentará una documentación visual completa del proceso constructivo, desde la planificación inicial hasta el acabado final. Cada etapa del proyecto ha sido cuidadosamente registrada en video para proporcionar una comprensión clara y detallada de las técnicas empleadas.
+                </p>
+                <p>
+                    El objetivo principal de este documento es demostrar el dominio de las herramientas básicas de carpintería, así como la aplicación de técnicas tradicionales en la elaboración de un proyecto práctico. Los videos incluidos muestran el progreso del trabajo en tiempo real, permitiendo apreciar tanto los desafíos enfrentados como las soluciones implementadas.
+                </p>
+                <p>
+                    Este proyecto no solo representa un ejercicio técnico, sino también un testimonio del aprendizaje continuo y la dedicación requerida para dominar el arte de la carpintería. Cada corte, cada medición y cada ajuste reflejan el compromiso con la excelencia y la atención al detalle que caracterizan a un buen carpintero.
+                </p>
+            </div>
+        </div>
+
+        <!-- Páginas 4-5: Video Principal -->
+        <div class="page" id="page4">
+            <div class="video-page">
+                <h2>🎬 Procedimientos de Elaboración del Proyecto</h2>
+                <div class="video-container">
+                    <iframe src="https://drive.google.com/file/d/1IP8woy1NkTG8rmF1QMOofDJykEGmZ7al/preview" allow="autoplay"></iframe>
+                    <p class="video-description">Video explicativo completo de todos los procedimientos y técnicas utilizadas en la elaboración del proyecto de carpintería.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Página 6-15: Videos de Progreso -->
+        <div class="page" id="page5">
+            <div class="video-page">
+                <h2>📹 Progreso del Proyecto - Video 1</h2>
+                <div class="progress-grid">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/1IP8woy1NkTG8rmF1QMOofDJykEGmZ7al/preview" allow="autoplay"></iframe>
+                        <p class="video-description">Fase inicial del proyecto - Preparación de materiales y herramientas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page6">
+            <div class="video-page">
+                <h2>📹 Progreso del Proyecto - Video 2</h2>
+                <div class="progress-grid">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/1SStuHnIgQIbnytuLytEX2Zm11kwqxhVB/preview" allow="autoplay"></iframe>
+                        <p class="video-description">Medición y marcado de las piezas de madera</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page7">
+            <div class="video-page">
+                <h2>📹 Progreso del Proyecto - Video 3</h2>
+                <div class="progress-grid">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/1TqxeGpIGmNMzoAbz2_eEcrObG5AgffgC/preview" allow="autoplay"></iframe>
+                        <p class="video-description">Proceso de corte de las piezas principales</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page8">
+            <div class="video-page">
+                <h2>📹 Progreso del Proyecto - Video 4</h2>
+                <div class="progress-grid">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/1vGXNH2rAarNu0ZkQwE5p4ijd88cI9UY8/preview" allow="autoplay"></iframe>
+                        <p class="video-description">Ensamblaje de las piezas cortadas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page9">
+            <div class="video-page">
+                <h2>📹 Progreso del Proyecto - Video 5</h2>
+                <div class="progress-grid">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/1I6Ho6H3NAvxWSrVNBRETBDj5SZLohCgL/preview" allow="autoplay"></iframe>
+                        <p class="video-description">Ajustes y verificación de medidas</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page10">
+            <div class="video-page">
+                <h2>📹 Progreso del Proyecto - Video 6</h2>
+                <div class="progress-grid">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/1ggM1Cf3-DrJZpXrq-kKexo-npr8Lp07Y/preview" allow="autoplay"></iframe>
+                        <p class="video-description">Proceso de lijado y preparación para acabado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page11">
+            <div class="video-page">
+                <h2>📹 Progreso del Proyecto - Video 7</h2>
+                <div class="progress-grid">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/1ktcP5bTIUDEAiT6r4MpeRwzIk46A7Hn0/preview" allow="autoplay"></iframe>
+                        <p class="video-description">Aplicación de sellador o barniz</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page12">
+            <div class="video-page">
+                <h2>📹 Progreso del Proyecto - Video 8</h2>
+                <div class="progress-grid">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/1sn9Miw0-obajfEHuyEM9AodMYKsi36Fl/preview" allow="autoplay"></iframe>
+                        <p class="video-description">Detalles finales y ajustes de precisión</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page13">
+            <div class="video-page">
+                <h2>📹 Progreso del Proyecto - Video 9</h2>
+                <div class="progress-grid">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/12fyF34CPRBFwhXocYkssWHQNRToN1ZEz/preview" allow="autoplay"></iframe>
+                        <p class="video-description">Acabado final y pulido</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page" id="page14">
+            <div class="video-page">
+                <h2>📹 Progreso del Proyecto - Video 10</h2>
+                <div class="progress-grid">
+                    <div class="video-container">
+                        <iframe src="https://drive.google.com/file/d/1KhRsmpOYuu8nTfWiGAauja_Q8UEdnYBy/preview" allow="autoplay"></iframe>
+                        <p class="video-description">Proyecto terminado - Resultado final</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prevBtn" onclick="previousPage()">⬅ Anterior</button>
+        <span class="page-number" id="pageNumber">1 / 14</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextPage()">Siguiente ➡</button>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = 14;
+        const music = document.getElementById('backgroundMusic');
+        let musicPlaying = false;
+
+        function showPage(pageNum) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(`page${pageNum}`).classList.add('active');
+            document.getElementById('pageNumber').textContent = `${pageNum} / ${totalPages}`;
+            
+            document.getElementById('prevBtn').disabled = pageNum === 1;
+            document.getElementById('nextBtn').disabled = pageNum === totalPages;
+            
+            window.scrollTo(0, 0);
+        }
+
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                showPage(currentPage);
+            }
+        }
+
+        function previousPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                showPage(currentPage);
+            }
+        }
+
+        function toggleMusic() {
+            const icon = document.getElementById('musicIcon');
+            if (musicPlaying) {
+                music.pause();
+                icon.textContent = '🔇';
+                musicPlaying = false;
+            } else {
+                music.play();
+                icon.textContent = '🔊';
+                musicPlaying = true;
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextPage();
+            if (e.key === 'ArrowLeft') previousPage();
+        });
+
+        showPage(1);
+    </script>
+</body>
+</html>
